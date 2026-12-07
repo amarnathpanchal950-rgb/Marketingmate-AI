@@ -29,19 +29,19 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium dark:text-slate-300 text-slate-600">
+        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium dark:text-slate-300 text-slate-600 whitespace-nowrap">
           {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="hover:text-teal-400 transition"
+              className="hover:text-teal-400 transition whitespace-nowrap"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           <button
             onClick={toggleTheme}
             className="p-2 rounded-xl border dark:border-slate-800 border-slate-200 dark:text-slate-300 text-slate-700 hover:border-teal-500/40 transition"
@@ -75,7 +75,7 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <button
             onClick={toggleTheme}
             className="p-2 rounded-xl border dark:border-slate-800 border-slate-200"
@@ -94,7 +94,7 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden px-4 pb-5 pt-2 space-y-3 border-t dark:border-slate-800 border-slate-200 dark:bg-[#070b16] bg-white">
+        <div className="lg:hidden px-4 pb-5 pt-2 space-y-3 border-t dark:border-slate-800 border-slate-200 dark:bg-[#070b16] bg-white">
           {navLinks.map((item) => (
             <a
               key={item.href}
