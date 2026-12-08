@@ -1,6 +1,12 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+const API_BASE =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? "http://localhost:8000" : "");
 
 async function postJson(path, body, fallbackFn) {
+  if (!API_BASE) {
+    await new Promise((r) => setTimeout(r, 750));
+    return fallbackFn(body);
+  }
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 14000);
